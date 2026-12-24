@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const base = process.env.PORTFOLIO_BASE_URL || "http://127.0.0.1:3000";
-const origin = "https://portfolio-site-mu-sage.vercel.app";
+const origin = "https://jhakeemmoultrie.dev";
 const reading = [
   "/resume",
   "/journal/summarizing-previews",

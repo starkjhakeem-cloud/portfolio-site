@@ -4,7 +4,7 @@ export const profile = {
   github: "https://github.com/starkjhakeem-cloud",
   linkedin: "https://www.linkedin.com/in/jhakeem-moultrie-29907b400/",
   resume: "/Jhakeem_Moultrie_Software_Engineer_Resume.pdf",
-  siteUrl: "https://portfolio-site-mu-sage.vercel.app",
+  siteUrl: "https://jhakeemmoultrie.dev",
 } as const;
 
 export type ProjectCategory = "Systems" | "Web" | "Mobile";
