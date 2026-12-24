@@ -9,6 +9,8 @@ const paths = [
   "/icon.svg",
   "/favicon.ico",
   "/social-preview.png",
+  "/projects/field.webp",
+  "/projects/daybreak.webp",
   "/projects/finance-dashboard.webp",
   "/projects/job-tracker.webp",
   "/Jhakeem_Moultrie_Software_Engineer_Resume.pdf",
@@ -44,25 +46,51 @@ assert.ok(
     html,
   ),
 );
-assert.equal((html.match(/<article class="project-card /g) || []).length, 3);
-for (const title of [
-  "HELIOS ONE",
-  "Finance Tracker Dashboard",
-  "Job Application Tracker",
-])
-  assert.ok(html.includes(title));
-const flagship = html.match(
-  /<article class="project-card project-helios"[\s\S]*?<\/article>/,
-)[0];
-assert.ok(flagship.includes("Proprietary Project — Source Private"));
-assert.ok(!/<a\b|<img\b|github\.com/i.test(flagship));
-assert.ok(flagship.includes("CONCEPT VISUAL"));
+const cards = Array.from(
+  html.matchAll(/<article class="project-card ([^"]+)"[\s\S]*?<\/article>/g),
+);
+assert.equal(cards.length, 6);
+assert.ok(cards[0][0].includes("CONCEPT VISUAL"));
+const ids = ["helios", "oris", "ebooks", "portfolio", "finance", "jobs"];
+await Promise.all(
+  ids.map(async (id, i) => {
+    const url = "/work/" + id;
+    const card = cards[i][0];
+    assert.ok(card.includes('href="' + url + '"'));
+    const response = await fetch(base + url);
+    assert.equal(response.status, 200, url);
+    const study = await response.text();
+    assert.equal((study.match(/<h2>/g) || []).length, 6);
+    assert.ok(study.includes("Architecture overview"));
+    assert.ok(
+      study.includes(
+        'rel="canonical" href="https://portfolio-site-mu-sage.vercel.app' +
+          url +
+          '"',
+      ),
+    );
+    assert.ok(results[2].bytes.toString().includes(url));
+    if (i < 3) {
+      assert.ok(card.includes("Private source"));
+      assert.doesNotMatch(
+        card + study,
+        /github\.com|<img\b|View source|Live demo/i,
+      );
+    } else assert.ok(card.includes("View source"));
+    if (id === "oris") {
+      for (const page of [card, study])
+        assert.ok(
+          page.includes("Sole developer") && page.includes("Jhakeem Moultrie"),
+        );
+    }
+  }),
+);
 const projectList = [
   ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
 ]
   .map((match) => JSON.parse(match[1]))
   .find((item) => item["@type"] === "ItemList");
-assert.equal(projectList.numberOfItems, 3);
+assert.equal(projectList.numberOfItems, 6);
 assert.equal(projectList.itemListElement[0].item.name, "HELIOS ONE");
 for (const id of ["top", "projects", "about", "skills", "resume", "contact"])
   assert.ok(html.includes(`id="${id}" tabindex="-1"`));

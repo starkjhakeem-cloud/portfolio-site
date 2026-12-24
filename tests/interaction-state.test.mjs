@@ -179,6 +179,27 @@ test("the proprietary flagship exposes only its approved overview", async () => 
     assert.equal(flagship[key], undefined);
   assert.deepEqual(
     projects.map((project) => project.id),
-    ["helios", "finance", "jobs"],
+    ["helios", "oris", "ebooks", "portfolio", "finance", "jobs"],
+  );
+});
+
+test("case studies keep private source and original screenshots out of public data", async () => {
+  const { projects, chapters } = await loadTypeScript(
+    "../app/data/portfolio.ts",
+  );
+  assert.equal(chapters.length, 6);
+  for (const p of projects) {
+    assert.equal(p.study.length, chapters.length);
+    assert.ok(p.study.every((text) => text.trim().length > 0));
+    assert.equal(p.flow.length, 3);
+    if (p.access === "proprietary") {
+      assert.doesNotMatch(JSON.stringify(p), /https?:|@|\.png|\.jpg/i);
+      for (const key of ["image", "github", "imageAlt", "demo"])
+        assert.equal(p[key], undefined);
+    } else assert.ok(p.github.startsWith("https://github.com/"));
+  }
+  assert.deepEqual(
+    filterProjects(projects, "Mobile").map((p) => p.id),
+    ["oris", "ebooks", "jobs"],
   );
 });

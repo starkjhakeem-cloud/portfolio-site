@@ -22,7 +22,7 @@ export default function Portfolio() {
             url: profile.siteUrl,
             sameAs: [profile.github, profile.linkedin],
             description:
-              "Software engineering student at Western Governors University and U.S. Army veteran building web and mobile applications.",
+              "Software engineering student at Western Governors University and U.S. Army veteran building native Apple apps, AI integrations and web applications.",
           }).replace(/</g, "\\u003c"),
         }}
       />
@@ -42,11 +42,9 @@ export default function Portfolio() {
                 name: project.title,
                 genre: project.kind,
                 description: project.description,
-                url: `${profile.siteUrl}/#project-${project.id}-title`,
+                url: `${profile.siteUrl}/work/${project.id}`,
                 author: { "@type": "Person", name: profile.name },
-                ...(project.access === "proprietary"
-                  ? { creativeWorkStatus: "In development; proprietary source" }
-                  : {}),
+                creativeWorkStatus: project.status,
               },
             })),
           }).replace(/</g, "\\u003c"),
@@ -65,22 +63,20 @@ export default function Portfolio() {
               ROLES
             </p>
             <p className="hero-intro">
-              Hey, I’m Jhakeem. <span className="intro-line" />
+              Jhakeem Moultrie &nbsp; / &nbsp; Software Engineer{" "}
+              <span className="intro-line" />
             </p>
             <h1 id="hero-title">
-              Thoughtful code.
+              Building intelligent
               <br />
-              Real-world
+              systems and native
               <br />
-              <span className="gradient-text">impact.</span>
-              <span className="heading-period" aria-hidden="true">
-                ↗
-              </span>
+              <span className="gradient-text">experiences.</span>
             </h1>
             <p className="hero-description">
-              B.S. Software Engineering student at WGU and U.S. Army veteran. I
-              build frontend, full-stack, and mobile applications with React,
-              Next.js, TypeScript, and React Native.
+              I’m a U.S. Army veteran studying software engineering at WGU. I
+              build privacy-focused iOS and macOS apps, connect AI models to
+              local services and develop for the web.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#projects">
@@ -96,11 +92,6 @@ export default function Portfolio() {
                 <Icon name="northeast" width="15" height="15" />
               </a>
             </div>
-            <div className="hero-footnote">
-              <span className="mono">
-                BASED IN CURIOSITY. BUILT WITH PURPOSE.
-              </span>
-            </div>
           </div>
           <Orbit />
           <a className="scroll-cue mono" href="#projects">
@@ -110,7 +101,7 @@ export default function Portfolio() {
             SCROLL TO EXPLORE
           </a>
           <span className="hero-index mono" aria-hidden="true">
-            PORTFOLIO / 2026
+            JHAKEEM MOULTRIE / 2026
           </span>
         </section>
 
@@ -118,37 +109,19 @@ export default function Portfolio() {
           <div className="container">
             <span className="mono ribbon-label">MY EVERYDAY TOOLKIT</span>
             <div className="ribbon-technologies">
-              <span>
-                <span className="react-glyph" aria-hidden="true">
-                  ⚛
-                </span>{" "}
-                React
-              </span>
-              <span>
-                <span className="next-glyph" aria-hidden="true">
-                  N
-                </span>{" "}
-                Next.js
-              </span>
-              <span>
-                <span className="ts-glyph" aria-hidden="true">
-                  TS
-                </span>{" "}
-                TypeScript
-              </span>
-              <span>
-                <Icon name="terminal" /> React Native
-              </span>
-              <span>
-                <span className="tailwind-glyph" aria-hidden="true">
-                  ≈
-                </span>{" "}
-                Tailwind CSS
-              </span>
+              {[
+                "Swift",
+                "SwiftUI",
+                "Python",
+                "TypeScript",
+                "React",
+                "Next.js",
+              ].map((tool) => (
+                <span key={tool}>{tool}</span>
+              ))}
             </div>
           </div>
         </div>
-
         <section
           id="projects"
           tabIndex={-1}
@@ -161,16 +134,12 @@ export default function Portfolio() {
                 <span>01</span> SELECTED WORK
               </p>
               <h2 id="projects-title">
-                Built to solve.
-                <br />
-                <span className="text-muted">Designed to matter.</span>
+                Engineering <span className="text-muted">case studies</span>
               </h2>
             </div>
             <p className="section-description">
-              Independent AI systems research, frontend,
-              <br />
-              and mobile engineering. Selected projects,
-              <br className="desktop-break" /> from native systems to the web.
+              Explore the decisions behind each build. Try the interactive
+              previews or inspect the public code.
             </p>
           </div>
           <ProjectShowcase />
@@ -180,7 +149,6 @@ export default function Portfolio() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            More from my development journey{" "}
             <span>
               Explore GitHub <Icon name="northeast" width="16" height="16" />
             </span>
@@ -199,9 +167,9 @@ export default function Portfolio() {
                 <span>02</span> THE PERSON BEHIND THE CODE
               </p>
               <h2 id="about-title">
-                A different path.
+                From the Army
                 <br />
-                <span className="text-muted">The same drive.</span>
+                <span className="text-muted">to engineering.</span>
               </h2>
               <div className="about-signature">
                 Jhakeem Moultrie<span>STUDENT. VETERAN. BUILDER.</span>
@@ -209,28 +177,21 @@ export default function Portfolio() {
             </div>
             <div className="about-content">
               <p className="about-lead">
-                I’ve always been drawn to figuring things out.
-                <br className="desktop-break" /> Now, I turn that curiosity into
-                software.
+                I like the parts of software you notice when something goes
+                wrong.
               </p>
               <p>
-                I’m pursuing a B.S. in Software Engineering at Western Governors
-                University while independently building web and mobile
-                applications. My focus is frontend engineering, with hands-on
-                experience connecting interfaces to application logic,
-                authentication, and persistent data.
+                Does your draft survive a layout change? What happens to a
+                summary when the connection drops? Those are two of the
+                questions I’m testing in ORIS, an iPhone app I developed
+                independently.
               </p>
               <p>
-                I’m also interested in artificial intelligence and intelligent
-                software systems. I explore that interest alongside practical
-                projects, with an emphasis on understanding how the underlying
-                systems work.
-              </p>
-              <p>
-                My service in the United States Army shaped my approach to
-                teamwork, accountability, and problem-solving. I bring that
-                discipline to learning new technologies and working through
-                engineering problems.
+                My time in the U.S. Army taught me to take responsibility for
+                the outcome, especially when a plan changes. At Western
+                Governors University, I’m bringing that habit to software
+                engineering. I’m looking for a team where I can build native
+                apps or the services behind them.
               </p>
               <div className="about-facts">
                 <div>
@@ -264,15 +225,11 @@ export default function Portfolio() {
                 <span>03</span> TECHNICAL TOOLKIT
               </p>
               <h2 id="skills-title">
-                The right tools.
-                <br />
-                <span className="text-muted">A builder’s mindset.</span>
+                Tools I use<span className="gradient-text">.</span>
               </h2>
             </div>
             <p className="section-description">
-              The technologies I use to bring ideas to life.
-              <br />
-              Always learning. Always refining the craft.
+              Each group points to a project where I’ve used these technologies.
             </p>
           </div>
           <div className="skills-grid">
@@ -337,12 +294,11 @@ export default function Portfolio() {
               <span>04</span> WHAT’S NEXT?
             </p>
             <p className="contact-availability">
-              <span className="status-dot" /> Open to a great next chapter
+              <span className="status-dot" /> Open to internships and
+              early-career roles
             </p>
             <h2 id="contact-title">
-              Good things start
-              <br />
-              with a <span className="gradient-text">conversation.</span>
+              Let’s <span className="gradient-text">talk.</span>
             </h2>
             <p className="contact-description">
               Have an internship, an engineering role, or an interesting

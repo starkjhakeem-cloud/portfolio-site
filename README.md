@@ -25,13 +25,13 @@ For production locally, run `npm run start` after building. With the server runn
 ## Structure
 
 - `app/page.tsx`: server-rendered page composition and static sections.
-- `app/components/`: reusable navigation, SVG icons, orbital illustration, project showcase, and email-copy control.
+- `app/components/`: reusable navigation, SVG icons, particle illustration and interactive samples, project showcase, and email-copy control.
 - `app/data/portfolio.ts`: profile links, project content, and grouped skills.
 - `app/globals.css`: design tokens, layouts, responsive rules, reduced-motion and print styles.
 - `app/fonts/`: local Latin variable fonts and their SIL Open Font Licenses.
 - `app/layout.tsx`, `app/robots.ts`, `app/sitemap.ts`: metadata and crawler configuration.
-- `public/projects/`: optimized WebP screenshots from the original project repositories.
-- `public/Jhakeem_Moultrie_Software_Engineer_Resume.pdf`: the user-selected résumé with the removed project entry omitted.
+- `public/projects/`: project screenshots and original procedural images. No private app screenshots are included.
+- `public/Jhakeem_Moultrie_Software_Engineer_Resume.pdf`: the current one-page résumé.
 - `docs/portfolio-refresh.md`: implementation decisions, source provenance, and validation record.
 
 ## Updating content
@@ -44,11 +44,11 @@ Replace the résumé PDF at the same public path to update the download. The web
 
 ## Interaction and accessibility
 
-Project platform filters use pressed states, announce result counts, and reset expanded case studies consistently when the selected platform changes. A single result fills the available grid width. Engineering notes use native keyboard-accessible disclosures. The mobile menu uses an opaque native modal dialog with inert background content, keyboard focus containment, Escape dismissal, destination focus, scroll locking, and cleanup when the viewport reaches desktop width. Desktop navigation begins at 901px. Section tracking clears the previous active marker when returning to the hero. Email copy reports success only after the Clipboard API resolves and provides guidance on failure. Core page content is server-rendered; a section-navigation fallback appears when JavaScript is disabled. Animation respects reduced-motion preferences.
+Project filters use pressed states and announce result counts. Each project has a static case study at `/work/[id]` with its own metadata and high-level architecture diagram. A single result fills the available grid width. Engineering notes use native keyboard-accessible disclosures. The mobile menu uses an opaque native modal dialog with inert background content, keyboard focus containment, Escape dismissal, destination focus, scroll locking, and cleanup when the viewport reaches desktop width. Desktop navigation begins at 901px. Section tracking clears the previous active marker when returning to the hero. Email copy reports success only after the Clipboard API resolves and provides guidance on failure. Core page content is server-rendered; a section-navigation fallback appears when JavaScript is disabled. Animation respects reduced-motion preferences.
 
 No analytics, contact-form service, animation library, or new runtime dependency is required. Contact links use email, GitHub, and LinkedIn. No submission is sent through this site.
 
-Changes are prepared on `portfolio-refresh-2026`. `vercel.json` disables automatic Git deployments for this development branch. Publishing or merging to `main` requires separate approval.
+The production branch is `main`. Publishing or merging to `main` requires separate approval.
 
 The application-wide refinement findings, source evidence, responsive checks, and remaining release considerations are recorded in [the refinement review](docs/portfolio-refinement-review.md).
 

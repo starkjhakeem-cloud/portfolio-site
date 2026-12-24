@@ -18,20 +18,24 @@ const geistMono = localFont({
 });
 const title = "Jhakeem Moultrie | Software Engineering Portfolio";
 const description =
-  "Jhakeem Moultrie’s software engineering portfolio: HELIOS ONE, an independent proprietary AI systems R&D project, alongside frontend and mobile applications.";
+  "Jhakeem Moultrie builds native Apple apps, local AI integrations and web software. Explore HELIOS ONE, ORIS and public code samples.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(profile.siteUrl),
   title,
   description,
   applicationName: "Jhakeem Moultrie — Portfolio",
-  authors: [{ name: profile.name, url: profile.github }],
+  authors: [{ name: profile.name, url: profile.siteUrl }],
   creator: profile.name,
   alternates: { canonical: "/" },
   keywords: [
     "Jhakeem Moultrie",
     "software engineering",
     "HELIOS ONE",
+    "ORIS",
+    "SwiftUI",
+    "iOS",
+    "Python",
     "AI systems engineering",
     "React",
     "Next.js",
@@ -52,7 +56,7 @@ export const metadata: Metadata = {
         url: "/social-preview.png",
         width: 1200,
         height: 630,
-        alt: "Jhakeem Moultrie — Thoughtful code. Real-world impact.",
+        alt: "Jhakeem Moultrie — Native apps, AI systems and web engineering",
       },
     ],
   },
