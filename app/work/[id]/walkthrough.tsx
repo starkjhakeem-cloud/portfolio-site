@@ -115,7 +115,7 @@ export function Walkthrough({
   const sample = story.samples[choice];
   const [label, ...lines] = sample.frames[step];
   return (
-    <div className={styles.story} data-product={id}>
+    <div className={styles.story}>
       <div className={styles.controls}>
         <p>{story.question}</p>
         <div
@@ -149,7 +149,12 @@ export function Walkthrough({
           </li>
         ))}
       </ol>
-      <div className={styles.scene} aria-live="polite" aria-atomic="true">
+      <div
+        className={styles.scene}
+        aria-live="polite"
+        aria-atomic="true"
+        data-step={step}
+      >
         <div>
           <div className={styles.caption}>
             Step {step + 1} of 3 &nbsp; / &nbsp; {sample.option}
@@ -170,10 +175,23 @@ export function Walkthrough({
       </div>
       <div className={styles.footer}>
         <small>Fictional walkthrough. All responses are prewritten.</small>
-        <button type="button" onClick={() => setStep((step + 1) % flow.length)}>
-          {step === flow.length - 1 ? "Start again" : "Next step"}{" "}
-          <Icon name="arrow" width="16" height="16" />
-        </button>
+        <div className={styles.actions}>
+          <button
+            type="button"
+            aria-label="Previous step"
+            disabled={step === 0}
+            onClick={() => setStep(step - 1)}
+          >
+            <Icon name="arrow" width="16" height="16" />
+          </button>
+          <button
+            type="button"
+            onClick={() => setStep((step + 1) % flow.length)}
+          >
+            {step === flow.length - 1 ? "Start again" : "Next step"}{" "}
+            <Icon name="arrow" width="16" height="16" />
+          </button>
+        </div>
       </div>
     </div>
   );

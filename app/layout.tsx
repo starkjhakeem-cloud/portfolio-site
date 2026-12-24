@@ -5,6 +5,7 @@ import { articles } from "@/app/data/journal";
 import { profile, projects } from "@/app/data/portfolio";
 import { SiteAnalytics } from "@/app/components/site-analytics";
 import "./globals.css";
+import "./work-first.css";
 
 const geistSans = localFont({
   src: "./fonts/geist-latin.woff2",

@@ -35,11 +35,9 @@ export function ProjectVisual({ project: p }: { project: Project }) {
           <div>
             <b>jm.</b>
             <strong>
-              Building intelligent
+              I build apps for
               <br />
-              systems and native
-              <br />
-              <span className="gradient-text">experiences.</span>
+              <span className="gradient-text">iPhone and Mac.</span>
             </strong>
             <div className="field" />
           </div>

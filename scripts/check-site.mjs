@@ -18,6 +18,7 @@ const paths = [
   "/social-preview.png",
   "/helios-preview.png",
   "/oris-preview.png",
+  "/jhakeem-moultrie.webp",
   "/projects/field-small.webp",
   "/projects/field.webp",
   "/projects/daybreak.webp",
@@ -67,6 +68,12 @@ const cards = Array.from(
   html.matchAll(/<article class="project-card ([^"]+)"[\s\S]*?<\/article>/g),
 );
 assert.equal(cards.length, 6);
+assert.match(html, /<h1[^>]*>I build apps for.*?iPhone and Mac\./);
+assert.ok(html.indexOf('id="projects"') < html.indexOf('id="journal"'));
+assert.ok(html.includes('class="quick-resume"'));
+assert.ok(html.includes('aria-controls="work-filters"'));
+assert.match(html, /<img[^>]+alt="Jhakeem Moultrie"[^>]+jhakeem-moultrie.webp/);
+assert.equal(cards.filter(([card]) => card.includes("spotlight")).length, 2);
 assert.ok(cards[0][0].includes("CONCEPT VISUAL"));
 const ids = ["helios", "oris", "ebooks", "portfolio", "finance", "jobs"];
 await Promise.all(

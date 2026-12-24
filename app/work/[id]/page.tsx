@@ -60,7 +60,10 @@ export default async function Study(props: Props) {
           </a>
         </nav>
       </header>
-      <main className="container study">
+      <main
+        className={`container study ${styles.study}`}
+        data-product={project.id}
+      >
         <article>
           <div className="study-lead">
             <div>
@@ -79,6 +82,11 @@ export default async function Study(props: Props) {
                 ))}
               </ul>
               <div className="project-links">
+                {(project.id === "oris" || project.id === "helios") && (
+                  <a href="#walkthrough" className={styles.jump}>
+                    Explore the flow <Icon name="down" width="16" height="16" />
+                  </a>
+                )}
                 <span>{project.status}</span>
                 {project.github ? (
                   <a

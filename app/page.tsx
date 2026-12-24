@@ -1,11 +1,13 @@
 import { Navigation } from "@/app/components/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { Journal } from "@/app/components/journal";
 import { Orbit } from "@/app/components/orbit";
 import { ProjectShowcase } from "@/app/components/project-showcase";
 import { CopyEmail } from "@/app/components/copy-email";
 import { Icon } from "@/app/components/ui-icon";
-import { profile, projects, skillGroups } from "@/app/data/portfolio";
+import { Toolkit } from "@/app/components/toolkit";
+import { profile, projects } from "@/app/data/portfolio";
 
 export default function Portfolio() {
   return (
@@ -70,88 +72,34 @@ export default function Portfolio() {
         <section
           id="top"
           tabIndex={-1}
-          className="hero container"
+          className="hero intro"
           aria-labelledby="hero-title"
         >
-          <div className="hero-content">
-            <p className="availability">
-              <span className="status-dot" /> OPEN TO INTERNSHIPS & EARLY-CAREER
-              ROLES
-            </p>
-            <p className="hero-intro">
-              Jhakeem Moultrie &nbsp; / &nbsp; Software Engineer{" "}
-              <span className="intro-line" />
-            </p>
-            <h1 id="hero-title">
-              Building intelligent
-              <br />
-              systems and native
-              <br />
-              <span className="gradient-text">experiences.</span>
-            </h1>
-            <p className="hero-description">
-              I’m a U.S. Army veteran studying software engineering at WGU. I
-              build privacy-focused iOS and macOS apps, connect AI models to
-              local services and develop for the web.
-            </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#projects">
-                Explore my work <Icon name="arrow" />
-              </a>
-              <Link className="button button-quiet" href="/resume">
-                <Icon name="file" width="18" height="18" /> View résumé
-              </Link>
+          <div className="container intro-body">
+            <div className="intro-copy">
+              <p className="availability">
+                <span className="status-dot" /> Open to internships and
+                early-career roles
+              </p>
+              <h1 id="hero-title">
+                I build apps for
+                <br />
+                <span className="gradient-text">iPhone and Mac.</span>
+              </h1>
+              <p className="intro-summary">
+                I’m a U.S. Army veteran and software engineering student working
+                with Swift, Python and on-device AI.
+              </p>
             </div>
+            <Orbit />
           </div>
-          <Orbit />
-          <a className="scroll-cue mono" href="#projects">
-            <span className="scroll-icon">
-              <Icon name="down" width="14" height="14" />
-            </span>{" "}
-            SCROLL TO EXPLORE
-          </a>
-          <span className="hero-index mono" aria-hidden="true">
-            JHAKEEM MOULTRIE / 2026
-          </span>
         </section>
-
-        <div className="tech-ribbon">
-          <div className="container">
-            <span className="mono ribbon-label">MY EVERYDAY TOOLKIT</span>
-            <div className="ribbon-technologies">
-              {[
-                "Swift",
-                "SwiftUI",
-                "Python",
-                "TypeScript",
-                "React",
-                "Next.js",
-              ].map((tool) => (
-                <span key={tool}>{tool}</span>
-              ))}
-            </div>
-          </div>
-        </div>
         <section
           id="projects"
           tabIndex={-1}
-          className="section container"
+          className="container work-section"
           aria-labelledby="projects-title"
         >
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">
-                <span>01</span> SELECTED WORK
-              </p>
-              <h2 id="projects-title">
-                Engineering <span className="text-muted">case studies</span>
-              </h2>
-            </div>
-            <p className="section-description">
-              Explore the decisions behind each build. Try the interactive
-              previews or inspect the public code.
-            </p>
-          </div>
           <ProjectShowcase />
           <a
             className="text-link all-repositories"
@@ -182,8 +130,18 @@ export default function Portfolio() {
                 <br />
                 <span className="text-muted">to engineering.</span>
               </h2>
-              <div className="about-signature">
-                Jhakeem Moultrie<span>STUDENT. VETERAN. BUILDER.</span>
+              <div className="author">
+                <Image
+                  src="/jhakeem-moultrie.webp"
+                  alt={profile.name}
+                  width={112}
+                  height={112}
+                  sizes="(max-width: 767px) 76px, 112px"
+                />
+                <div className="about-signature">
+                  {profile.name}
+                  <span>Software Engineer</span>
+                </div>
               </div>
             </div>
             <div className="about-content">
@@ -224,45 +182,7 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <section
-          id="skills"
-          tabIndex={-1}
-          className="section container"
-          aria-labelledby="skills-title"
-        >
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">
-                <span>04</span> TECHNICAL TOOLKIT
-              </p>
-              <h2 id="skills-title">
-                Tools I use<span className="gradient-text">.</span>
-              </h2>
-            </div>
-            <p className="section-description">
-              Each group points to a project where I’ve used these technologies.
-            </p>
-          </div>
-          <div className="skills-grid">
-            {skillGroups.map((group) => (
-              <article className="skill-card" key={group.number}>
-                <div className="skill-card-top">
-                  <span className="skill-icon">
-                    <Icon name={group.icon} width="24" height="24" />
-                  </span>
-                  <span className="mono">/ {group.number}</span>
-                </div>
-                <h3>{group.title}</h3>
-                <p>{group.subtitle}</p>
-                <ul className="skill-tags">
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Toolkit />
 
         <section
           id="resume"

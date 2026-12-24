@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { profile } from "@/app/data/portfolio";
 import { selectActiveSection } from "@/app/lib/navigation-state";
@@ -31,7 +32,7 @@ function Brand({ onClick }: { onClick?: () => void }) {
         <i>.</i>
       </span>
       <span className="wordmark-name">
-        Jhakeem Moultrie<span>SOFTWARE ENGINEERING</span>
+        Jhakeem Moultrie<span>Software Engineer</span>
         <span className="sr-only">Home</span>
       </span>
     </a>
@@ -136,15 +137,22 @@ export function Navigation() {
             {label}
           </a>
         ))}
-        <a
-          className="nav-resume"
-          href={profile.resume}
-          download="Jhakeem_Moultrie_Software_Engineer_Resume.pdf"
-          aria-label="Download résumé: Jhakeem Moultrie (PDF)"
-          onClick={mobile ? () => closeMenu() : undefined}
-        >
-          Résumé <Icon name="download" width="16" height="16" />
-        </a>
+        {!mobile && (
+          <Link href="/resume" className="nav-resume">
+            Résumé <Icon name="northeast" width="16" height="16" />
+          </Link>
+        )}
+        {mobile && (
+          <a
+            className="nav-resume"
+            href={profile.resume}
+            download="Jhakeem_Moultrie_Software_Engineer_Resume.pdf"
+            aria-label="Download résumé: Jhakeem Moultrie (PDF)"
+            onClick={mobile ? () => closeMenu() : undefined}
+          >
+            Download résumé <Icon name="download" width="16" height="16" />
+          </a>
+        )}
       </>
     );
   }
@@ -163,6 +171,9 @@ export function Navigation() {
       <header ref={header} className="site-header">
         <nav className="container navigation" aria-label="Main navigation">
           <Brand />
+          <Link className="quick-resume" href="/resume">
+            Résumé <Icon name="northeast" width="16" height="16" />
+          </Link>
           <button
             ref={menuButton}
             type="button"
