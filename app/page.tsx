@@ -1,4 +1,6 @@
 import { Navigation } from "@/app/components/navigation";
+import Link from "next/link";
+import { Journal } from "@/app/components/journal";
 import { Orbit } from "@/app/components/orbit";
 import { ProjectShowcase } from "@/app/components/project-showcase";
 import { CopyEmail } from "@/app/components/copy-email";
@@ -11,6 +13,20 @@ export default function Portfolio() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      <link
+        rel="preload"
+        as="image"
+        href="/projects/field-small.webp"
+        media="(max-width: 680px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/projects/field.webp"
+        media="(width > 680px)"
+        fetchPriority="high"
+      />
       <Navigation />
       <script
         type="application/ld+json"
@@ -82,15 +98,9 @@ export default function Portfolio() {
               <a className="button button-primary" href="#projects">
                 Explore my work <Icon name="arrow" />
               </a>
-              <a
-                className="button button-quiet"
-                href={profile.github}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Icon name="github" width="18" height="18" /> GitHub{" "}
-                <Icon name="northeast" width="15" height="15" />
-              </a>
+              <Link className="button button-quiet" href="/resume">
+                <Icon name="file" width="18" height="18" /> View résumé
+              </Link>
             </div>
           </div>
           <Orbit />
@@ -155,6 +165,7 @@ export default function Portfolio() {
           </a>
         </section>
 
+        <Journal />
         <section
           id="about"
           tabIndex={-1}
@@ -164,7 +175,7 @@ export default function Portfolio() {
           <div className="container about-grid">
             <div>
               <p className="eyebrow">
-                <span>02</span> THE PERSON BEHIND THE CODE
+                <span>03</span> THE PERSON BEHIND THE CODE
               </p>
               <h2 id="about-title">
                 From the Army
@@ -222,7 +233,7 @@ export default function Portfolio() {
           <div className="section-heading">
             <div>
               <p className="eyebrow">
-                <span>03</span> TECHNICAL TOOLKIT
+                <span>04</span> TECHNICAL TOOLKIT
               </p>
               <h2 id="skills-title">
                 Tools I use<span className="gradient-text">.</span>
@@ -267,14 +278,17 @@ export default function Portfolio() {
               <p className="eyebrow">THE SHORT VERSION</p>
               <h2 id="resume-title">My background, in one place.</h2>
               <p>
-                Education, technical skills, projects, and military experience.
+                Education, technical skills, projects, and military experience.{" "}
+                <Link className="preview-link" href="/resume">
+                  Read online
+                </Link>
               </p>
             </div>
             <a
               className="button button-outline"
               href={profile.resume}
               download="Jhakeem_Moultrie_Software_Engineer_Resume.pdf"
-              aria-label="Download résumé: Jhakeem Moultrie (PDF)"
+              aria-label="Download résumé PDF for Jhakeem Moultrie"
             >
               Download résumé <span className="mono">PDF</span>
               <Icon name="download" width="18" height="18" />
@@ -291,7 +305,7 @@ export default function Portfolio() {
           <div className="contact-glow" aria-hidden="true" />
           <div className="container contact-content">
             <p className="eyebrow">
-              <span>04</span> WHAT’S NEXT?
+              <span>05</span> WHAT’S NEXT?
             </p>
             <p className="contact-availability">
               <span className="status-dot" /> Open to internships and
@@ -333,7 +347,7 @@ export default function Portfolio() {
       </main>
       <footer className="site-footer">
         <div className="container footer-content">
-          <a href="#top" className="footer-brand" aria-label="Back to top">
+          <a href="#top" className="footer-brand" aria-label="jm. Back to top">
             jm<span>.</span>
           </a>
           <p>
@@ -344,6 +358,11 @@ export default function Portfolio() {
             Back to top <Icon name="arrow" width="16" height="16" />
           </a>
         </div>
+        <p className="container privacy-line">
+          I use Vercel Web Analytics to count page views without cookies. I
+          exclude query strings and skip visits with Global Privacy Control or
+          Do Not Track enabled.
+        </p>
       </footer>
     </>
   );

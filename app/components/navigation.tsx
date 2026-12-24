@@ -7,27 +7,32 @@ import { Icon } from "./ui-icon";
 
 const links = [
   ["projects", "Work"],
+  ["journal", "Journal"],
   ["about", "About"],
   ["skills", "Skills"],
   ["contact", "Contact"],
 ] as const;
-const sectionIds = ["top", "projects", "about", "skills", "resume", "contact"];
+const sectionIds = [
+  "top",
+  "projects",
+  "journal",
+  "about",
+  "skills",
+  "resume",
+  "contact",
+];
 const desktopQuery = "(min-width: 901px)";
 
 function Brand({ onClick }: { onClick?: () => void }) {
   return (
-    <a
-      href="#top"
-      className="wordmark"
-      aria-label="Jhakeem Moultrie, home"
-      onClick={onClick}
-    >
+    <a href="#top" className="wordmark" onClick={onClick}>
       <span className="monogram">
         j<span>m</span>
         <i>.</i>
       </span>
       <span className="wordmark-name">
         Jhakeem Moultrie<span>SOFTWARE ENGINEERING</span>
+        <span className="sr-only">Home</span>
       </span>
     </a>
   );

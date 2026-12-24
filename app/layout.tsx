@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import localFont from "next/font/local";
-import { profile } from "@/app/data/portfolio";
+import { articles } from "@/app/data/journal";
+import { profile, projects } from "@/app/data/portfolio";
+import { SiteAnalytics } from "@/app/components/site-analytics";
 import "./globals.css";
 
 const geistSans = localFont({
@@ -83,7 +85,19 @@ export default function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        {children}
+        {process.env.VERCEL_ENV === "production" && (
+          <SiteAnalytics
+            paths={[
+              "/",
+              "/resume",
+              ...projects.map((p) => "/work/" + p.id),
+              ...articles.map((a) => "/journal/" + a.slug),
+            ]}
+          />
+        )}
+      </body>
     </html>
   );
 }

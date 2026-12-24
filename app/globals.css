@@ -458,7 +458,7 @@ h2 {
 .project-filters > button > span {
   font-family: var(--font-geist-mono), monospace;
   font-size: 8px;
-  color: #738198;
+  color: #a6bbd4;
 }
 .project-filters > button[aria-pressed="true"] {
   background: #1c2635;
@@ -2289,11 +2289,9 @@ html {
     }
     @keyframes appear {
       from {
-        opacity: 0.15;
         translate: 0 16px;
       }
       to {
-        opacity: 1;
         translate: none;
       }
     }
@@ -2423,4 +2421,38 @@ html {
   line-height: 1.8;
   color: #b6c3d3;
   margin-bottom: 16px;
+}
+
+#walkthrough {
+  scroll-margin-top: calc(var(--header-height, 90px) + 24px);
+}
+.preview-link {
+  color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.privacy-line {
+  color: #9eafc3;
+  font-size: 12px;
+  line-height: 1.65;
+  padding-bottom: 26px;
+  text-align: center;
+}
+.missing-page {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+}
+.missing-page h1 {
+  font-size: clamp(40px, 7vw, 82px);
+  letter-spacing: -0.06em;
+  line-height: 1.06;
+}
+@media (max-width: 680px) {
+  .field {
+    background-image: url("/projects/field-small.webp");
+  }
 }

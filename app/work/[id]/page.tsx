@@ -1,3 +1,5 @@
+import { Walkthrough } from "./walkthrough";
+import styles from "./walkthrough.module.css";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,6 +20,10 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const p = await lookup(props);
   const title = p.title + " | " + profile.name;
   const url = "/work/" + p.id;
+  const preview =
+    p.id === "oris" || p.id === "helios"
+      ? "/" + p.id + "-preview.png"
+      : "/social-preview.png";
   return {
     title,
     description: p.description,
@@ -27,13 +33,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       description: p.description,
       url,
       type: "article",
-      images: ["/social-preview.png"],
+      images: [preview],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description: p.description,
-      images: ["/social-preview.png"],
+      images: [preview],
     },
   };
 }
@@ -103,15 +109,19 @@ export default async function Study(props: Props) {
               )}
             </figure>
           </div>
-          <details className="blueprint" open>
+          <details id="walkthrough" className={`blueprint ${styles.map}`} open>
             <summary>
               Architecture overview <Icon name="plus" width="18" height="18" />
             </summary>
-            <ol>
-              {project.flow.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
+            {project.id === "oris" || project.id === "helios" ? (
+              <Walkthrough id={project.id} flow={project.flow} />
+            ) : (
+              <ol>
+                {project.flow.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            )}
             {project.id === "oris" && (
               <p className="flow-extra">
                 I use a separate path for financial updates. A serverless relay

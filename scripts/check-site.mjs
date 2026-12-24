@@ -2,6 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 const base = process.env.PORTFOLIO_BASE_URL || "http://127.0.0.1:3000";
+const origin = "https://portfolio-site-mu-sage.vercel.app";
+const reading = [
+  "/resume",
+  "/journal/summarizing-previews",
+  "/journal/widget-progress",
+  "/journal/desktop-recovery",
+];
 const paths = [
   "/",
   "/robots.txt",
@@ -9,6 +16,9 @@ const paths = [
   "/icon.svg",
   "/favicon.ico",
   "/social-preview.png",
+  "/helios-preview.png",
+  "/oris-preview.png",
+  "/projects/field-small.webp",
   "/projects/field.webp",
   "/projects/daybreak.webp",
   "/projects/finance-dashboard.webp",
@@ -19,6 +29,17 @@ const results = await Promise.all(
   paths.map(async (path) => {
     const r = await fetch(base + path);
     assert.equal(r.status, 200, path);
+    if (path === "/") {
+      assert.equal(r.headers.get("x-content-type-options"), "nosniff");
+      assert.equal(r.headers.get("x-frame-options"), "DENY");
+      assert.ok(
+        r.headers
+          .get("content-security-policy")
+          ?.includes("frame-ancestors 'none'"),
+      );
+      assert.ok(r.headers.get("referrer-policy"));
+      assert.ok(r.headers.get("permissions-policy")?.includes("camera=()"));
+    }
     return {
       path,
       type: r.headers.get("content-type"),
@@ -33,11 +54,7 @@ const structured = JSON.parse(
 );
 assert.equal(structured["@type"], "Person");
 assert.equal(structured.name, "Jhakeem Moultrie");
-assert.ok(
-  html.includes(
-    'rel="canonical" href="https://portfolio-site-mu-sage.vercel.app"',
-  ),
-);
+assert.ok(html.includes('rel="canonical" href="' + origin + '"'));
 assert.ok(html.includes('name="twitter:card" content="summary_large_image"'));
 assert.ok(html.includes('property="og:image"'));
 assert.ok(!/codex|openai|chatgpt/i.test(html));
@@ -62,14 +79,13 @@ await Promise.all(
     const study = await response.text();
     assert.equal((study.match(/<h2>/g) || []).length, 6);
     assert.ok(study.includes("Architecture overview"));
-    assert.ok(
-      study.includes(
-        'rel="canonical" href="https://portfolio-site-mu-sage.vercel.app' +
-          url +
-          '"',
-      ),
-    );
+    assert.ok(study.includes('rel="canonical" href="' + origin + url + '"'));
     assert.ok(results[2].bytes.toString().includes(url));
+    if (i < 2) {
+      assert.ok(card.includes(url + "#walkthrough"));
+      assert.ok(study.includes('aria-label="Walkthrough steps"'));
+      assert.ok(study.includes("/" + id + "-preview.png"));
+    }
     if (i < 3) {
       assert.ok(card.includes("Private source"));
       assert.doesNotMatch(
@@ -92,8 +108,36 @@ const projectList = [
   .find((item) => item["@type"] === "ItemList");
 assert.equal(projectList.numberOfItems, 6);
 assert.equal(projectList.itemListElement[0].item.name, "HELIOS ONE");
-for (const id of ["top", "projects", "about", "skills", "resume", "contact"])
+for (const id of [
+  "top",
+  "projects",
+  "journal",
+  "about",
+  "skills",
+  "resume",
+  "contact",
+])
   assert.ok(html.includes(`id="${id}" tabindex="-1"`));
+await Promise.all(
+  reading.map(async (path) => {
+    const r = await fetch(base + path);
+    assert.equal(r.status, 200, path);
+    const body = await r.text();
+    assert.ok(html.includes('href="' + path + '"'), path);
+    assert.ok(
+      body.includes('rel="canonical" href="' + origin + path + '"'),
+      path,
+    );
+    assert.ok(body.includes("Jhakeem Moultrie"));
+    assert.equal((body.match(/<h1(?:\s|>)/g) || []).length, 1);
+    assert.ok(results[2].bytes.toString().includes(origin + path));
+    if (path === "/resume") assert.ok(body.includes("download"));
+    else assert.ok(body.includes('href="/work/'));
+  }),
+);
+const missing = await fetch(base + "/missing-check");
+assert.equal(missing.status, 404);
+assert.ok((await missing.text()).includes("View projects"));
 const pdf = results.at(-1).bytes;
 assert.ok(pdf.subarray(0, 5).toString() === "%PDF-");
 const latest = await readFile(
@@ -139,7 +183,7 @@ console.log(
   JSON.stringify(
     {
       checks:
-        "routes, structured data, headings, metadata, exact resume, optimized image, local fonts, reduced-motion and modal styles passed",
+        "11 public pages, 404, headers, sitemap, metadata, previews, walkthroughs, exact resume, optimized image, local fonts, reduced-motion and modal styles passed",
       routes: bytes,
     },
     null,

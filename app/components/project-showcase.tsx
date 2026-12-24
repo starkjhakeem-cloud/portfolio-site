@@ -43,12 +43,20 @@ function ProjectCard({ project }: { project: Project }) {
           >
             Read case study <Icon name="arrow" width="17" height="17" />
           </Link>
+          {(project.id === "oris" || project.id === "helios") && (
+            <Link
+              href={"/work/" + project.id + "#walkthrough"}
+              aria-label={"Try walkthrough for " + project.title}
+            >
+              Try walkthrough <Icon name="down" width="16" height="16" />
+            </Link>
+          )}
           {project.access === "public" ? (
             <a
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`View ${project.title} source on GitHub`}
+              aria-label={`View source for ${project.title} on GitHub`}
             >
               <Icon name="github" width="16" height="16" /> View source
             </a>

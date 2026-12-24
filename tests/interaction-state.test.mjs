@@ -203,3 +203,31 @@ test("case studies keep private source and original screenshots out of public da
     ["oris", "ebooks", "jobs"],
   );
 });
+
+test("journal entries link to distinct studies and have complete examples", async () => {
+  const { articles } = await loadTypeScript("../app/data/journal.ts");
+  const { projects } = await loadTypeScript("../app/data/portfolio.ts");
+  assert.equal(new Set(articles.map((a) => a.slug)).size, articles.length);
+  assert.deepEqual(articles.map((a) => a.project).sort(), [
+    "ebooks",
+    "helios",
+    "oris",
+  ]);
+  for (const article of articles) {
+    assert.ok(projects.some((p) => p.id === article.project));
+    assert.match(article.slug, /^[a-z0-9-]+$/);
+    assert.ok(article.sections.length >= 2 && article.example.rows.length >= 2);
+  }
+  assert.equal(
+    selectActiveSection(
+      [
+        { id: "projects", top: -40 },
+        { id: "journal", top: 85 },
+        { id: "about", top: 230 },
+      ],
+      100,
+      false,
+    ),
+    "journal",
+  );
+});
