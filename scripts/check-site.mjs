@@ -170,10 +170,19 @@ assert.equal(
   200,
 );
 const fonts = [
-  ...new Set([...html.matchAll(/href="([^"]+\.woff2)"/g)].map((m) => m[1])),
+  ...new Set(
+    [...html.matchAll(/href="([^"]+\.woff2(?:\?[^"]*)?)"/g)].map((m) => m[1]),
+  ),
 ];
 assert.equal(fonts.length, 2);
-for (const f of fonts) assert.equal((await fetch(base + f)).status, 200);
+for (const f of fonts) {
+  const res = await fetch(base + f);
+  assert.equal(res.status, 200);
+  assert.equal(
+    Buffer.from(await res.arrayBuffer()).toString("ascii", 0, 4),
+    "wOF2",
+  );
+}
 const bytes = results.map((x) => ({
   path: x.path,
   type: x.type,
